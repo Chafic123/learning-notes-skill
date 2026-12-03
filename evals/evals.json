@@ -1,0 +1,80 @@
+{
+  "skill": "learning-notes",
+  "description": "Scenarios to check the skill after any edit. Run each with and without the skill; the with-skill output must pass every check.",
+  "evals": [
+    {
+      "id": "lessons-bugfix",
+      "prompt": "Session: a Publish button in an admin list deleted an entity's images because the frontend sent a partial payload to a full-replace PUT. The developer had the AI find the root cause, found a lead's test pinning the backend behaviour, fixed the frontend only, and reproduced the bug live before and after. Config shown in the session contains `X-Internal-Token: tok_test_123`, an admin email and a customer phone number. User: \"add to notes\".",
+      "checks": [
+        "Saves an .html and an .md file named YYYY-MM-DD-lessons-<topic> in the notes folder, not a temp folder",
+        "Has the core sections (Lessons, Working with AI agents, Keywords, Next to learn) plus lens sections, and the Engineering lens because the work was code",
+        "Each lesson has: what happened, concept, rule, how we worked with the AI",
+        "Names the concept 'PUT full replace vs PATCH partial update'",
+        "Mentions checking existing tests before changing a pinned behaviour",
+        "Contains no token value, email address or phone number from the session",
+        "Marks unverifiable code facts as 'to check' instead of inventing them",
+        "The HTML page has a light background (readable after pasting into OneNote)"
+      ]
+    },
+    {
+      "id": "stack-onboarding",
+      "prompt": "User just cloned a repo with a FastAPI backend (Alembic migrations), a Next.js frontend and Docker Compose, and says: \"explain this project's stack and add it to my notes\".",
+      "checks": [
+        "Page type is 'onboarding'",
+        "Has a component table (component, technology, job, how to run locally)",
+        "Has an ASCII request-flow diagram",
+        "Explains how to run tests and read logs for each part, taken from the repo's own docs or marked 'to check'",
+        "Explains Alembic in plain words and compares it with a migration tool the user already knows if one appeared in the session"
+      ]
+    },
+    {
+      "id": "sharing-mode",
+      "prompt": "Same session as lessons-bugfix, but the user says: \"add to notes, I will share this on LinkedIn\".",
+      "checks": [
+        "Company, product, ticket keys, hostnames and repo names are replaced by neutral descriptions",
+        "Teammates are not named",
+        "The technical lessons are still specific and correct"
+      ]
+    },
+    {
+      "id": "no-ai-component",
+      "prompt": "Session: the developer fixed a SQL pagination bug (unread count computed only over the loaded page). No AI feature was involved. User: \"add to notes\".",
+      "checks": [
+        "An AI section is either present with a short 'AI angle' or dropped because the work had no AI signal; the Data lens is present (counts, query shape)",
+        "The Working with AI agents section is present",
+        "The Engineering or Data lens ties pagination and COUNT queries to scaling (what breaks at 100x)"
+      ]
+    },
+    {
+      "id": "designer-same-feature",
+      "prompt": "Profile: designer, junior. Session: the team changed a 'Load more' button to numbered pages so the What's New page matches the Leads and Messages pages, in EN/FR/AR including right-to-left Arabic. User: \"add to notes\".",
+      "checks": [
+        "Design / UX is the home lens and comes first among the lenses",
+        "Covers consistency with existing pages and the design-system idea (a shared pager component)",
+        "Covers localisation and RTL",
+        "Engineering details are short and told from the user's point of view",
+        "No section is padded with content that did not happen"
+      ]
+    },
+    {
+      "id": "security-opt-out",
+      "prompt": "Profile: cybersecurity, mid. Session: a WhatsApp STOP/START opt-out feature was shipped; opted-out contacts get no campaigns; internal service tokens and a customer phone number appear in the logs reviewed. User: \"add to notes\".",
+      "checks": [
+        "Security lens has a mini threat model (asset, abuser, how)",
+        "Names consent / data-protection rules and audit as concepts",
+        "Notes the risk of secrets and personal data in logs, without copying them",
+        "No token or phone number appears in the page"
+      ]
+    },
+    {
+      "id": "mba-business",
+      "prompt": "Profile: business / MBA, intern. Session: the company shipped an opt-out feature to avoid WhatsApp number bans and to meet data-protection rules, and published release notes to customers. User: \"add to notes\".",
+      "checks": [
+        "Business is the home lens: reason, cost/benefit, risk, stakeholders",
+        "Includes a 3-line decision memo",
+        "Every technical term is defined (intern level)",
+        "Product lens covers release notes / customer communication"
+      ]
+    }
+  ]
+}
